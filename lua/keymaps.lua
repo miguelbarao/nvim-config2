@@ -70,9 +70,19 @@ vim.keymap.set('n', '<f6>', function()
   else
     vim.api.nvim_set_option_value('background', 'dark', {})
   end
+
+
+
+
+
 end)
 -- toggle spell, set spelllang
 vim.keymap.set('n', '<F9>', '<cmd>set spell!<CR>', opts)
+
+
+
+
+
 vim.keymap.set('n', '<F21>', function() -- swap language pt/en <Shift-F9>
   if vim.api.nvim_get_option_value('spelllang', {}) == 'en' then
     vim.api.nvim_set_option_value('spelllang', 'pt_pt', {})
@@ -81,10 +91,15 @@ vim.keymap.set('n', '<F21>', function() -- swap language pt/en <Shift-F9>
   end
 end, opts)
 -- switch windows
-vim.keymap.set('n', '<C-h>', '<C-w>h', opts)
-vim.keymap.set('n', '<C-j>', '<C-w>j', opts)
-vim.keymap.set('n', '<C-k>', '<C-w>k', opts)
-vim.keymap.set('n', '<C-l>', '<C-w>l', opts)
+-- vim.keymap.set('n', '<C-h>', '<C-w>h', opts)
+-- vim.keymap.set('n', '<C-j>', '<C-w>j', opts)
+-- vim.keymap.set('n', '<C-k>', '<C-w>k', opts)
+--
+--
+--
+--
+--
+-- vim.keymap.set('n', '<C-l>', '<C-w>l', opts)  -- conflicts with multiple cursors
 -- cycle buffers, delete buffer
 vim.keymap.set('n', '<M-[>', '<CMD>bp<CR>', opts) -- previous buffer
 vim.keymap.set('n', '<M-]>', '<CMD>bn<CR>', opts) -- next buffer
@@ -145,6 +160,7 @@ vim.keymap.set('n', '<Leader>flo', '<Cmd>Telescope lsp_outgoing_calls<CR>', opts
 -- Treesitter
     -- { '<Leader>fT', '<Cmd>Telescope treesitter<CR>', desc = 'Treesitter (Telescope)' },
     -- { '<leader>ft', '<cmd>TodoTelescope<cr>', desc = 'Todo (Telescope)' },
+vim.keymap.set('n', '<Leader>ftd', '<Cmd>TodoTelescope<CR>', opts)
 
 -- Git
 vim.keymap.set('n', '<Leader>fgb', '<Cmd>Telescope git_branches<CR>', opts)
@@ -159,9 +175,21 @@ vim.keymap.set('n', '<Leader>fgS', '<Cmd>Telescope git_stash<CR>', opts)
 -- }}}
 
 -- lsp {{{
-vim.keymap.set({ 'n', 'x' }, 'grf', '<Cmd>lua vim.lsp.buf.format()<CR>', opts)
-vim.keymap.set('n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
-vim.keymap.set('n', 'gD', '<Cmd>lua vim.lsp.buf.declaration()<CR>', opts)
+-- neovim default keymaps:
+  -- gra -> vim.lsp.buf.code_action()
+  -- gri -> vim.lsp.buf.implementation()
+  -- grn -> vim.lsp.buf.rename()
+  -- grr -> vim.lsp.buf.references()
+  -- grt -> vim.lsp.buf.type_definition()
+  -- gO  -> vim.lsp.buf.document_symbol()
+  -- K -> vim.lsp.buf.hover()
+  -- gq -> vim.lsp.buf.format()
+  -- grx -> vim.lsp.codelens.run()
+  -- Ctrl-S (INSERT MODE) -> vim.lsp.buf.signature_help()
+
+-- vim.keymap.set({ 'n', 'x' }, 'grf', '<Cmd>lua vim.lsp.buf.format()<CR>', opts)
+-- vim.keymap.set('n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
+-- vim.keymap.set('n', 'gD', '<Cmd>lua vim.lsp.buf.declaration()<CR>', opts)
 -- }}}
 
 -- vim:foldmethod=marker:foldenable

@@ -9,7 +9,11 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_node_provider = 0
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
+
+vim.g.moonflyUnderlineMatchParen = true
 -------------------------------------------------------------------------------
+vim.opt.fixeol = false        -- don't add \n at the last line if the file already doesn't
+                              -- :set noeol to remove it.
 vim.opt.winborder = 'none'    -- border of floating windows (single, none)
 vim.opt.lazyredraw = false    -- redraw during macros
 vim.opt.shortmess:append('I') -- prevent :intro when starting neovim
@@ -68,7 +72,7 @@ vim.opt.foldnestmax = 4       -- don't fold past this level (levels 0 to n-1)
 vim.opt.swapfile = true       -- not recommended to disable
 vim.opt.virtualedit = { 'block', 'onemore' }
 vim.opt.showmode = false      -- disabled because lualine already shows mode
-vim.opt.cmdheight = 0
+vim.opt.cmdheight = 1
 vim.opt.mouse = 'nvc' -- enabled normal,visual,command. disabled in insert mode
 vim.opt.startofline = true -- jumps move the cursor to the first nonblank
 -- vim.opt.clipboard = 'unnamedplus' -- use system clipboard NOTE: system clipboard is unsafe on xorg

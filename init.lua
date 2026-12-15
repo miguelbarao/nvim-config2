@@ -32,6 +32,9 @@ vim.pack.add({
   'https://github.com/selimacerbas/kitehost.nvim', -- mdkite dependency
   'https://github.com/selimacerbas/mdkite.nvim',
   'https://github.com/lervag/vimtex',
+  -- 'https://codeberg.org/mfussenegger/nvim-dap.git', -- main
+  'https://github.com/mfussenegger/nvim-dap.git', -- mirror
+  'https://github.com/bluz71/vim-moonfly-colors' -- colorscheme
 })
 -- :lua vim.pack.update() and then :write to confirm or :quit to cancel
 -- :lua vim.pack.del({ 'nvim-lspconfig', ... }) to uninstall packages
@@ -45,15 +48,16 @@ require('mdkite').setup({
 })
 
 -- indent-blankline
-local hooks=require('ibl.hooks')
-hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
-  vim.api.nvim_set_hl(0, 'IblScope', { fg = '#98C379' })
-end)
+-- local hooks=require('ibl.hooks')
+-- hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
+--   vim.api.nvim_set_hl(0, 'IblScope', { fg = '#98C379' })
+-- end)
 require('ibl').setup({            -- indent-blankline
   indent = { char = '▏' },
   scope = {
     char = '▎',
-    highlight = { 'IblScope' }
+    show_end = false,
+    highlight = { 'Constant' }
   }
 })
 
@@ -173,6 +177,6 @@ vim.lsp.enable({
 vim.lsp.codelens.enable(true)
 -- }}}
 
-vim.cmd.colorscheme('retrobox')
+vim.cmd.colorscheme('moonfly')
 
 -- vim:foldmethod=marker:foldenable
