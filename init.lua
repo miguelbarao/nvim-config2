@@ -9,11 +9,6 @@ vim.api.nvim_create_user_command('Trim', function()
   vim.fn.setpos('.', cursor_pos)
 end, {})
 
--- :Update command to update neovim packages (:w to apply, :q to abort)
-vim.api.nvim_create_user_command('Update', function()
-  vim.cmd('lua vim.pack.update()')
-end, {})
-
 -- Plugins {{{
 vim.cmd.packadd("nohlsearch") -- [builtin] calls nohlsearch after updatetime
 vim.cmd.packadd("nvim.undotree") -- [builtin] :Undotree
@@ -34,7 +29,7 @@ vim.pack.add({
   'https://github.com/lervag/vimtex',
   -- 'https://codeberg.org/mfussenegger/nvim-dap.git', -- main
   'https://github.com/mfussenegger/nvim-dap.git', -- mirror
-  'https://github.com/bluz71/vim-moonfly-colors' -- colorscheme
+  'https://github.com/bluz71/vim-moonfly-colors', -- colorscheme
 })
 -- :lua vim.pack.update() and then :write to confirm or :quit to cancel
 -- :lua vim.pack.del({ 'nvim-lspconfig', ... }) to uninstall packages
