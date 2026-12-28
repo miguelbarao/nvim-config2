@@ -23,7 +23,6 @@ vim.pack.add({
   'https://github.com/folke/which-key.nvim',
   'https://github.com/lukas-reineke/indent-blankline.nvim',
   { src = 'https://github.com/mrcjkb/haskell-tools.nvim', version = vim.version.range('^11') },
-  'https://github.com/DetachHead/basedpyright.git',
   'https://github.com/selimacerbas/kitehost.nvim', -- mdkite dependency
   'https://github.com/selimacerbas/mdkite.nvim',
   'https://github.com/lervag/vimtex',
@@ -51,6 +50,7 @@ require('ibl').setup({            -- indent-blankline
   indent = { char = '▏' },
   scope = {
     char = '▎',
+    show_start = false,
     show_end = false,
     highlight = { 'Constant' }
   }
@@ -58,7 +58,9 @@ require('ibl').setup({            -- indent-blankline
 
 require('mini.icons').setup()
 require('mini.completion').setup()-- <c-n>/<c-p>, <CR>, <c-l>/<c-h>
-require('mini.snippets').setup()  -- TODO
+require('mini.snippets').setup({  -- TODO
+  mappings = { expand = '<M-j>' }, -- default <C-j> is cursor down (keymaps.lua)
+})
 require('mini.diff').setup()
 require('mini.ai').setup()        -- around/inner text objects
 require('mini.align').setup()     -- align text interactively
@@ -119,8 +121,8 @@ require('nvim-treesitter').install({
 })
 vim.api.nvim_create_autocmd('FileType', {
   pattern = {
-    'asm', 'bash', 'c', 'haskell', 'html', 'javascript', 'latex', 'markdown',
-    'python', 'rust', 'yaml', 'zsh'
+    'asm', 'c', 'haskell', 'html', 'javascript', 'markdown',
+    'python', 'rust', 'sh', 'yaml', 'zsh'
   },
   callback = function()
     vim.treesitter.start()
@@ -150,7 +152,7 @@ vim.lsp.enable({
   -- `rustup component add rust-analyzer`. Installed in `.cargo/bin`
   'rust_analyzer',
 
-  -- FreeBSD: installed with `pkg install ruff`. Add `lsp/ruff.lua`.
+  -- FreeBSD: installed with `pkg install ruff`. Add `after/lsp/ruff.lua`.
   -- Ubuntu:
   --   install uv: `curl -LsSf https://astral.sh/uv/install.sh | sh` on ~/.local/bin
   --   then: `uv tool install ruff@latest`, also installed on ~/.local/bin
@@ -161,14 +163,14 @@ vim.lsp.enable({
   'basedpyright',
 
   -- Couldn't read configuration for RISC-V. Not worth the assle in my opinion
-  -- see also the lsp configuration in 'lsp/asm-lsp.lua'
+  -- see also the lsp configuration in 'after/lsp/asm-lsp.lua'
   -- 'asm-lsp', -- apt install libssl-dev; cargo install asm-lsp
 
   -- TODO:
     -- 'pest_ls',
     -- 'yamlls', -- requires npm which brings a tone of stuff...
 })
--- See LSP configuration files in lsp/language_server.lua
+-- See LSP configuration files in after/lsp/language_server.lua
 vim.lsp.codelens.enable(true)
 -- }}}
 

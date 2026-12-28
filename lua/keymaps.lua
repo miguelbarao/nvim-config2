@@ -16,7 +16,7 @@ vim.keymap.set('n', 'zk', 'zckzOzz', { desc = 'Close current fold when open. Alw
 vim.keymap.set('i', '<Esc>', '<Esc>`^', opts)
 -- escape in normal mode turns off search highlight (NOTE: now using builtin package)
 -- vim.keymap.set('n', '<Esc>', '<Cmd>noh<CR>', opts) -- ESC disables highlight search
-vim.keymap.set('n', '<Leader>u', '<Cmd>Undotree', { desc = 'Toggle undotree window' })
+vim.keymap.set('n', '<Leader>u', '<Cmd>Undotree<CR>', { desc = 'Toggle undotree window' })
 -- cursor in insert mode
 vim.keymap.set('i', '<C-h>', '<Left>', opts)
 vim.keymap.set('i', '<C-j>', '<Down>', opts)
@@ -29,7 +29,8 @@ vim.keymap.set('x', '<Leader>p', '"_dP', { desc = 'paste over visual multiple ti
 -- yank to system clipboard
 vim.keymap.set({'n', 'x'}, '<Leader>y', '"+y', { desc = 'yank to system clipboard' })
 vim.keymap.set('n', '<Leader>Y', '"+Y', { desc = 'yank to system clipboard' })
-vim.keymap.set({'n', 'x'}, '<Leader>p', '"+p', { desc = 'past from system clipboard' })
+vim.keymap.set('n', '<Leader>p', '"+p', { desc = 'paste from system clipboard' })
+vim.keymap.set('x', '<Leader>P', '"+p', { desc = 'paste from system clipboard over selection' })
 -- join does not change cursor position
 vim.keymap.set('n', 'J', 'mzJ`z', opts)
 -- scroll
@@ -64,25 +65,15 @@ vim.keymap.set('n', '<F20>', '<cmd>set wrap!<CR>', opts) -- <Shift-F8>
 vim.keymap.set('n', '<F7>', function() -- toggle inlay hints
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 end, opts)
-vim.keymap.set('n', '<f6>', function()
-  if vim.api.nvim_get_option_value('background', {}) == 'dark' then
-    vim.api.nvim_set_option_value('background', 'light', {})
-  else
-    vim.api.nvim_set_option_value('background', 'dark', {})
-  end
-
-
-
-
-
-end)
+-- vim.keymap.set('n', '<f6>', function()
+--   if vim.api.nvim_get_option_value('background', {}) == 'dark' then
+--     vim.api.nvim_set_option_value('background', 'light', {})
+--   else
+--     vim.api.nvim_set_option_value('background', 'dark', {})
+--   end
+-- end)
 -- toggle spell, set spelllang
 vim.keymap.set('n', '<F9>', '<cmd>set spell!<CR>', opts)
-
-
-
-
-
 vim.keymap.set('n', '<F21>', function() -- swap language pt/en <Shift-F9>
   if vim.api.nvim_get_option_value('spelllang', {}) == 'en' then
     vim.api.nvim_set_option_value('spelllang', 'pt_pt', {})
@@ -160,7 +151,9 @@ vim.keymap.set('n', '<Leader>flo', '<Cmd>Telescope lsp_outgoing_calls<CR>', opts
 -- Treesitter
     -- { '<Leader>fT', '<Cmd>Telescope treesitter<CR>', desc = 'Treesitter (Telescope)' },
     -- { '<leader>ft', '<cmd>TodoTelescope<cr>', desc = 'Todo (Telescope)' },
-vim.keymap.set('n', '<Leader>ftd', '<Cmd>TodoTelescope<CR>', opts)
+
+-- FIXME todo-comments.nvim not installed
+-- vim.keymap.set('n', '<Leader>ftd', '<Cmd>TodoTelescope<CR>', opts) 
 
 -- Git
 vim.keymap.set('n', '<Leader>fgb', '<Cmd>Telescope git_branches<CR>', opts)

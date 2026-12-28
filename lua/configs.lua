@@ -63,7 +63,7 @@ vim.opt.smartcase = true      -- override ignorecase if there are capitals
 vim.opt.foldenable = false
 vim.opt.foldopen = 'hor,mark,percent,quickfix,search,tag,undo'
 vim.opt.foldmethod = 'expr'
-vim.opt.foldexpr = 'nvim_treesitter#foldexpr()' -- 'v:lua.vim.lsp.foldexpr()'  -- TODO: new version of neovim
+vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()' -- 'v:lua.vim.lsp.foldexpr()'
 vim.opt.foldcolumn = '0'
 vim.opt.foldlevelstart = 1
 -- vim.opt.foldlevel = 0         -- 0 closes all folds, 99 all open
@@ -71,7 +71,7 @@ vim.opt.foldnestmax = 4       -- don't fold past this level (levels 0 to n-1)
 -- other
 vim.opt.swapfile = true       -- not recommended to disable
 vim.opt.virtualedit = { 'block', 'onemore' }
-vim.opt.showmode = false      -- disabled because lualine already shows mode
+vim.opt.showmode = true
 vim.opt.cmdheight = 1
 vim.opt.mouse = 'nvc' -- enabled normal,visual,command. disabled in insert mode
 vim.opt.startofline = true -- jumps move the cursor to the first nonblank

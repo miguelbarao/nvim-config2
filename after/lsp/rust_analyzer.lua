@@ -6,13 +6,13 @@ return {
       cargo = { targetDir = true },
       check = { command = "clippy" },
       inlayHints = {
-        bindingModeHints = { enabled = true },
-        closureCaptureHints = { enabled = true },
+        bindingModeHints = { enable = true },
+        closureCaptureHints = { enable = true },
         closureReturnTypeHints = { enable = "always" },
         maxLength = 100,
       },
       rustc = { source = "discover" },
     },
   },
-  root_markers = { { "Config.toml" }, ".git" },
+  root_markers = { { "Cargo.toml" }, ".git" },
 }
