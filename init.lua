@@ -161,10 +161,8 @@ vim.lsp.enable({
   --   install uv: `curl -LsSf https://astral.sh/uv/install.sh | sh` on ~/.local/bin
   --   then: `uv tool install ruff@latest`, also installed on ~/.local/bin
   'ruff',
-  -- Ubuntu:
-  --   uv tool install basedpyright
-  -- FIXME: FreeBSD fails with gmake -J option error
-  'basedpyright',
+  -- Ubuntu: `uv tool install ty@latest`, installed on ~/.local/bin
+  'ty',
 
   -- Couldn't read configuration for RISC-V. Not worth the assle in my opinion
   -- see also the lsp configuration in 'after/lsp/asm-lsp.lua'
