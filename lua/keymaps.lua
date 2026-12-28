@@ -50,12 +50,12 @@ vim.keymap.set('n', '-', 'zr', opts) -- fold less (increases foldlevel)
 vim.keymap.set('n', '<BS>', 'za', opts)   -- toggle 1 level
 vim.keymap.set('n', '<S-BS>', 'zA', opts) -- toggle recursively
 -- stay in visual mode
-vim.keymap.set('v', '>', '>gv', opts)
-vim.keymap.set('v', '<', '<gv', opts)
-vim.keymap.set('v', '<C-a>', '<C-a>gv', opts)
-vim.keymap.set('v', '<C-x>', '<C-x>gv', opts)
-vim.keymap.set('v', 'g<C-a>', 'g<C-a>gv', opts)
-vim.keymap.set('v', 'g<C-x>', 'g<C-x>gv', opts)
+vim.keymap.set('x', '>', '>gv', opts)
+vim.keymap.set('x', '<', '<gv', opts)
+vim.keymap.set('x', '<C-a>', '<C-a>gv', opts)
+vim.keymap.set('x', '<C-x>', '<C-x>gv', opts)
+vim.keymap.set('x', 'g<C-a>', 'g<C-a>gv', opts)
+vim.keymap.set('x', 'g<C-x>', 'g<C-x>gv', opts)
 -- select line / entire buffer
 vim.keymap.set('n', 'VV', 'ggVG', { desc = 'select entire buffer' })
 vim.keymap.set('n', 'vv', '^vg_', { desc = 'select visible chars in line' })
