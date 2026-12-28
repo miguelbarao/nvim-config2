@@ -112,6 +112,9 @@ require('telescope').setup({
   },
 })
 
+-- debugger (nvim-dap)
+require('debugger') -- ~/.config/nvim-config2/lua/debugger.lua
+
 -- treesitter
 require('nvim-treesitter').install({
   'asm', 'bash', 'bibtex', 'c', 'cpp', 'css', 'csv', 'haskell', 'html',
