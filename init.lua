@@ -25,7 +25,7 @@ vim.pack.add({
   { src = 'https://github.com/mrcjkb/haskell-tools.nvim', version = vim.version.range('^11') },
   'https://github.com/selimacerbas/kitehost.nvim', -- mdkite dependency
   'https://github.com/selimacerbas/mdkite.nvim',
-  'https://github.com/lervag/vimtex',
+  'https://github.com/NvimTeX/vimtex',
   -- 'https://codeberg.org/mfussenegger/nvim-dap.git', -- main
   'https://github.com/mfussenegger/nvim-dap.git', -- mirror
   'https://github.com/bluz71/vim-moonfly-colors', -- colorscheme

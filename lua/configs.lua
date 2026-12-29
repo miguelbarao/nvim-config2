@@ -33,7 +33,7 @@ vim.opt.listchars = {
   space = '·',
   eol = '↲',
   nbsp = '␣',
-  trail = '█',
+  trail = '𜱂',
   extends = '→',
   precedes = '←'
 				}
